@@ -237,4 +237,9 @@ Dark
 
 ---
 
+
+https://github.com/user-attachments/assets/970009f6-0ee0-4249-815f-9713e2addeca
+
+
+
 **Note** : Ce projet nécessite un serveur backend GraphQL fonctionnel. Assurez-vous que le backend est configuré et accessible avant de démarrer l'application.
