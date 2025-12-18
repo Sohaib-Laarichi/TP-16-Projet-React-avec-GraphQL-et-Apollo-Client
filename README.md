@@ -1,70 +1,240 @@
-# Getting Started with Create React App
+# Gestion des Comptes et Transactions
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Application web moderne de gestion de comptes bancaires et de transactions, développée avec **React**, **Apollo Client**, **GraphQL** et **Tailwind CSS**.
 
-## Available Scripts
+## 🚀 Fonctionnalités
 
-In the project directory, you can run:
+- ✅ Création de comptes bancaires (Courant/Épargne)
+- ✅ Affichage de la liste des comptes avec leurs soldes
+- ✅ Ajout de transactions (Dépôt/Retrait)
+- ✅ Visualisation de l'historique des transactions
+- ✅ Interface utilisateur moderne et responsive
+- ✅ Communication en temps réel avec une API GraphQL
 
-### `npm start`
+## 📋 Prérequis
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Node.js** (version 14 ou supérieure)
+- **npm** ou **yarn**
+- **Serveur backend GraphQL** fonctionnant sur `http://localhost:8082/graphql`
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🛠️ Technologies utilisées
 
-### `npm test`
+### Frontend
+- **React** 19.2.3
+- **Apollo Client** 4.0.11 - Client GraphQL pour React
+- **GraphQL** 16.12.0
+- **Tailwind CSS** 3.4.17 - Framework CSS utilitaire
+- **React Scripts** 5.0.1
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Outils de développement
+- **PostCSS** 8.4.49
+- **Autoprefixer** 10.4.20
 
-### `npm run build`
+## 📦 Installation
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. **Cloner le projet** :
+```bash
+cd gestion-comptes
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2. **Installer les dépendances** :
+```bash
+npm install
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+3. **Configurer le backend** :
+   - Assurez-vous que le serveur GraphQL backend est en cours d'exécution sur `http://localhost:8082`
+   - Le proxy est configuré dans `package.json` pour rediriger `/graphql` vers le backend
 
-### `npm run eject`
+4. **Démarrer l'application** :
+```bash
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+L'application sera accessible sur [http://localhost:3000](http://localhost:3000)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 📁 Structure du projet
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```
+gestion-comptes/
+├── public/
+│   ├── index.html
+│   └── ...
+├── src/
+│   ├── apollo/
+│   │   └── client.js              # Configuration Apollo Client
+│   ├── components/
+│   │   ├── CompteList.js          # Liste des comptes
+│   │   ├── CreateCompte.js        # Formulaire création compte
+│   │   ├── TransactionForm.js     # Formulaire ajout transaction
+│   │   └── TransactionList.js     # Liste des transactions
+│   ├── graphql/
+│   │   ├── mutations.js           # Mutations GraphQL
+│   │   ├── queries.js             # Requêtes GraphQL
+│   │   ├── types.js               # Énumérations
+│   │   └── interfaces.js          # Interfaces TypeScript
+│   ├── App.js                     # Composant principal
+│   ├── App.css
+│   ├── index.js
+│   └── index.css                  # Styles Tailwind
+├── tailwind.config.js             # Configuration Tailwind
+├── postcss.config.js              # Configuration PostCSS
+├── package.json
+└── README.md
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 🔌 API GraphQL
 
-## Learn More
+### Schéma Backend
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+#### Types
+```graphql
+enum TypeCompte {
+    COURANT
+    EPARGNE
+}
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+enum TypeTransaction {
+    DEPOT
+    RETRAIT
+}
 
-### Code Splitting
+type Compte {
+    id: ID
+    solde: Float
+    dateCreation: String
+    type: TypeCompte
+}
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+type Transaction {
+    id: ID
+    montant: Float
+    date: String
+    type: TypeTransaction
+    compte: Compte
+}
+```
 
-### Analyzing the Bundle Size
+#### Queries
+```graphql
+type Query {
+    allComptes: [Compte]
+    compteById(id: ID): Compte
+    totalSolde: SoldeStats
+    compteTransactions(id: ID): [Transaction]
+    allTransactions: [Transaction]
+    transactionStats: TransactionStats
+}
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+#### Mutations
+```graphql
+type Mutation {
+    saveCompte(compte: CompteRequest): Compte
+    addTransaction(transaction: TransactionRequest): Transaction
+}
+```
 
-### Making a Progressive Web App
+## 💻 Utilisation
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Créer un compte
 
-### Advanced Configuration
+1. Dans la section **"Créer un Compte"** (colonne gauche)
+2. Saisir le solde initial
+3. Sélectionner le type de compte (Courant/Épargne)
+4. Cliquer sur **"Créer le compte"**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### Ajouter une transaction
 
-### Deployment
+1. Dans la section **"Ajouter une Transaction"** (colonne droite)
+2. Sélectionner le type (Dépôt/Retrait)
+3. Saisir le montant
+4. Choisir le compte concerné
+5. Cliquer sur **"Ajouter la transaction"**
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### Visualiser les données
 
-### `npm run build` fails to minify
+- **Liste des Comptes** : Affiche tous les comptes avec leur solde et date de création
+- **Liste des Transactions** : Affiche l'historique complet des transactions
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## 🎨 Personnalisation
+
+### Modifier les couleurs Tailwind
+
+Éditez `tailwind.config.js` :
+```javascript
+module.exports = {
+  theme: {
+    extend: {
+      colors: {
+        // Ajoutez vos couleurs personnalisées
+      },
+    },
+  },
+}
+```
+
+### Changer l'URL du backend
+
+Modifiez `src/apollo/client.js` :
+```javascript
+const httpLink = createHttpLink({
+  uri: '/graphql', // ou 'http://votre-backend-url/graphql'
+  credentials: 'include',
+});
+```
+
+## 🧪 Scripts disponibles
+
+## 🧪 Scripts disponibles
+
+- `npm start` - Démarre le serveur de développement (port 3000)
+- `npm run build` - Crée un build de production
+- `npm test` - Lance les tests
+- `npm run eject` - Éjecte la configuration (irréversible)
+
+## 🐛 Dépannage
+
+### Erreur "Failed to fetch"
+- Vérifiez que le serveur backend est démarré sur `http://localhost:8082`
+- Vérifiez l'URL dans `src/apollo/client.js`
+- Vérifiez le proxy dans `package.json`
+
+### Erreur de validation GraphQL
+- Assurez-vous que le schéma backend correspond aux queries/mutations du frontend
+- Vérifiez les noms de champs dans `src/graphql/queries.js` et `src/graphql/mutations.js`
+
+### Tailwind CSS ne fonctionne pas
+- Vérifiez que `postcss.config.js` existe
+- Assurez-vous que les directives `@tailwind` sont présentes dans `src/index.css`
+- Redémarrez le serveur de développement
+
+### Problèmes d'imports Apollo Client
+- Les hooks React (`useQuery`, `useMutation`, `ApolloProvider`) doivent être importés depuis `@apollo/client/react`
+- Apollo Client v4 nécessite ces imports spécifiques pour React
+
+## 📸 Captures d'écran
+
+L'application propose une interface moderne à deux colonnes :
+- **Colonne gauche** : Création et liste des comptes
+- **Colonne droite** : Ajout et historique des transactions
+
+## 📚 En savoir plus
+
+Pour en savoir plus sur les technologies utilisées :
+- [Documentation React](https://reactjs.org/)
+- [Documentation Apollo Client](https://www.apollographql.com/docs/react/)
+- [Documentation Tailwind CSS](https://tailwindcss.com/docs)
+- [Documentation GraphQL](https://graphql.org/learn/)
+
+## 📝 Licence
+
+Ce projet est un projet éducatif.
+
+## 👥 Auteur
+
+Dark
+
+---
+
+**Note** : Ce projet nécessite un serveur backend GraphQL fonctionnel. Assurez-vous que le backend est configuré et accessible avant de démarrer l'application.
